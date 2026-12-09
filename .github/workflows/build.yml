@@ -1,0 +1,93 @@
+name: Compilation
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Windows ${{ matrix.arch }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            arch: x64
+          - target: aarch64-pc-windows-msvc
+            arch: arm64
+    steps:
+      # Le dépôt est au format SHA-256, que actions/checkout ne sait pas récupérer :
+      # git clone détecte le format tout seul.
+      - name: Code
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --no-checkout --depth 1 --no-tags "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --depth 1 --no-tags origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          git log -1 --format='%H %s'
+
+      # Version de Rust fixée dans rust-toolchain.toml
+      - name: Rust
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Format
+        if: matrix.arch == 'x64'
+        run: cargo fmt --check
+
+      - name: Clippy
+        if: matrix.arch == 'x64'
+        run: cargo clippy --target ${{ matrix.target }} --all-targets -- -D warnings
+
+      - name: Tests
+        if: matrix.arch == 'x64'
+        run: cargo test --target ${{ matrix.target }}
+
+      - name: Compilation
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Paquet
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/notch.exe dist/notch-${{ matrix.arch }}.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notch-${{ matrix.arch }}
+          path: dist/notch-${{ matrix.arch }}.exe
+          if-no-files-found: error
+
+  release:
+    name: Publication
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          generate_release_notes: true

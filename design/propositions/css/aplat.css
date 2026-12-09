@@ -1,0 +1,49 @@
+/* Aplat : une couleur pleine par activité, reconnue sans lire. Archivo gras et serré,
+   comme une affiche. Ressort marqué ; la couleur change pendant la transformation. */
+
+.s-apl{
+  --t:.52s;--ease:cubic-bezier(.42,1.5,.45,1);
+  background:#0b0b0b;color:#fff;--dim:currentColor;
+  font-family:"Archivo","Instrument Sans",sans-serif;
+  --p-on:currentColor;--p-off:rgba(0,0,0,.18);--ph:6px;--pr:3px;
+  --m-on:currentColor;--m-off:rgba(0,0,0,.14);--mh:10px;
+  --rg-on:currentColor;--rg-off:rgba(0,0,0,.2);
+  --eq:currentColor;
+}
+.s-apl[data-state=repos]{--w:76px;--h:28px;--r:14px}
+.s-apl[data-state=musique]{--w:300px;--h:40px;--r:20px;background:#f2b134;color:#17130d}
+.s-apl[data-state=lecteur]{--w:384px;--h:188px;--r:32px;background:#f2b134;color:#17130d}
+.s-apl[data-state=notif]{--w:380px;--h:76px;--r:38px;background:#1f4dff;color:#fff}
+.s-apl[data-state=minuteur]{--w:244px;--h:40px;--r:20px;background:#ff6a3d;color:#17130d}
+.s-apl[data-state=volume]{--w:300px;--h:40px;--r:20px;background:#f4f4f1;color:#111}
+
+.s-apl .c-repos{justify-content:center;font-size:13px;font-weight:800}
+.s-apl .c-repos .batt{display:none}
+
+.s-apl .c-mus{padding:0 16px 0 6px}
+.s-apl .c-mus .cov{width:28px;height:28px;border-radius:50%}
+.s-apl .c-mus .mus-t{font-size:16px;font-weight:800;font-stretch:80%}
+
+.s-apl .c-lec{padding:20px 22px}
+.s-apl .c-lec .cov{width:60px;height:60px;border-radius:10px}
+.s-apl .c-lec .ttl{font-size:28px;line-height:1;font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.s-apl .c-lec .art{margin-top:4px;font-size:15px;font-weight:600}
+.s-apl .c-lec .prog{font-size:13px;font-weight:600}
+.s-apl .ctl{gap:16px}
+.s-apl .ctl .ic{width:24px;height:24px}
+.s-apl .ctl .play{background:#17130d;color:#f2b134}
+.s-apl .ctl .play .ic{width:22px;height:22px}
+
+.s-apl .c-not{padding:0 24px 0 18px;gap:14px}
+.s-apl .c-not .app{width:40px;height:40px;border-radius:50%;background:#fff;color:#1f4dff}
+.s-apl .c-not .nh b{font-size:16px;font-weight:800}
+.s-apl .c-not .msg,.s-apl .c-not .when{color:#dfe5ff}
+
+.s-apl .c-vol{padding:0 18px 0 14px}
+.s-apl .c-vol .meter{border-radius:5px;overflow:hidden}
+.s-apl .c-vol .val{font-weight:800}
+
+.s-apl .c-min{padding:0 18px 0 12px}
+.s-apl .c-min .ring{width:20px;height:20px}
+.s-apl .c-min .lbl{font-size:16px;font-weight:800}
+.s-apl .c-min .tm{font-size:20px;font-weight:800;font-stretch:80%}

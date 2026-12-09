@@ -1,0 +1,65 @@
+/* Instrument : façade d'appareil audio. Graphite chaud, chiffres DIN (Bahnschrift, fournie avec Windows),
+   vu-mètres en segments, un seul orange pour ce qui est actif. Mouvement sec, sans rebond. */
+
+.s-ins{
+  --t:.2s;--ease:cubic-bezier(.2,0,0,1);
+  --sig:#ff5f1f;--rule:#34322e;--key:#262522;
+  background:#1c1b19;color:#ecebe6;--dim:#8f8d86;
+  font-family:Bahnschrift,"Barlow","Instrument Sans",sans-serif;
+  --p-on:#ecebe6;--p-off:var(--rule);--ph:6px;--pr:0px;
+  --m-on:#ecebe6;--m-off:var(--rule);--mh:12px;--mg:2px;
+  --eq:var(--sig);
+}
+.s-ins[data-state=repos]{--w:150px;--h:30px;--r:8px}
+.s-ins[data-state=musique]{--w:284px;--h:34px;--r:8px}
+.s-ins[data-state=minuteur]{--w:228px;--h:34px;--r:8px}
+.s-ins[data-state=volume]{--w:300px;--h:34px;--r:8px}
+.s-ins[data-state=notif]{--w:380px;--h:66px;--r:10px}
+.s-ins[data-state=lecteur]{--w:384px;--h:162px;--r:12px}
+
+.s-ins .c-repos{padding:0 12px}
+.s-ins .c-repos .clock{font-size:15px;font-weight:600}
+
+/* Égaliseur en segments, qui monte par crans */
+.s-ins .eq{gap:2px;height:18px}
+.s-ins .eq i{width:4px;border-radius:0;scale:1;background:repeating-linear-gradient(to top,var(--eq) 0 2px,transparent 2px 4px);animation:eqs .9s steps(5) infinite alternate}
+@keyframes eqs{from{clip-path:inset(55% 0 0 0)}to{clip-path:inset(0)}}
+
+.s-ins .c-mus{gap:0;padding:0 10px 0 6px}
+.s-ins .c-mus .cov{width:22px;height:22px;border-radius:2px;margin-right:10px}
+.s-ins .c-mus .mus-t{font-family:"Bahnschrift SemiCondensed","Barlow Semi Condensed",Bahnschrift,sans-serif;font-size:15px;font-weight:500}
+.s-ins .c-mus .eq{padding-left:10px;border-left:1px solid var(--rule)}
+
+.s-ins .c-lec{padding:14px 16px}
+.s-ins .c-lec .cov{width:52px;height:52px;border-radius:2px}
+.s-ins .c-lec .ttl{font-family:"Bahnschrift SemiCondensed","Barlow Semi Condensed",Bahnschrift,sans-serif;font-size:19px;line-height:1.2}
+.s-ins .c-lec .art{font-size:14px}
+.s-ins .c-lec .prog{font-size:13px}
+.s-ins .ctl{gap:2px}
+.s-ins .ctl button{flex:1;width:auto;height:36px;border-radius:4px;background:var(--key)}
+.s-ins .ctl button:hover{background:#2f2d2a}
+.s-ins .ctl .play{color:var(--sig)}
+.s-ins .ctl .ic{width:18px;height:18px}
+.s-ins .ctl .play .ic{width:20px;height:20px}
+
+.s-ins .c-not{padding:0 16px 0 14px}
+.s-ins .c-not .app{width:36px;height:36px;border-radius:4px;background:var(--key);color:var(--sig)}
+.s-ins .c-not .nh b{font-size:15px}
+.s-ins .c-not .when{font-size:13px}
+
+.s-ins .c-vol{padding:0 12px}
+.s-ins .c-vol .meter i+i{margin-left:0}
+.s-ins .c-vol .meter i.on:nth-child(n+14){background:var(--sig)}
+.s-ins .c-vol .val{min-width:3ch;color:inherit;font-size:16px;font-weight:600}
+
+/* Le minuteur remplace l'anneau par un voyant qui clignote */
+.s-ins .c-min{padding:0 12px}
+.s-ins .c-min .ring{display:none}
+.s-ins .c-min::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sig);animation:led 1s steps(2,jump-none) infinite}
+.s-ins .c-min .tm{font-size:18px}
+@keyframes led{from{opacity:1}to{opacity:.25}}
+
+@media(prefers-reduced-motion:reduce){
+  .s-ins .eq i{animation:none;clip-path:inset(30% 0 0 0)}
+  .s-ins .c-min::before{animation:none}
+}
