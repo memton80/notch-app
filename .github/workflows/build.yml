@@ -27,7 +27,17 @@ jobs:
           - target: aarch64-pc-windows-msvc
             arch: arm64
     steps:
-      - uses: actions/checkout@v4
+      # Le dépôt est au format SHA-256, que actions/checkout ne sait pas récupérer :
+      # git clone détecte le format tout seul.
+      - name: Code
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --no-checkout --depth 1 --no-tags "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --depth 1 --no-tags origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+          git log -1 --format='%H %s'
 
       # Version de Rust fixée dans rust-toolchain.toml
       - name: Rust
