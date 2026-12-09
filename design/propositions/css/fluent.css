@@ -1,0 +1,57 @@
+/* Fluent natif : pend du bord de l'écran, coins du bas à 8 px comme les fenêtres de Windows 11,
+   échelle de texte Windows (12 / 14 / 20), accent du système, suit le thème clair ou sombre. */
+
+.s-flu{
+  --t:.333s;--ease:cubic-bezier(0,0,0,1);--r:0 0 8px 8px;
+  --acc:#4cc2ff;--on-acc:#000;--edge:rgba(255,255,255,.08);--fill:rgba(255,255,255,.07);--thumb:#454545;
+  background:#2c2c2c;color:#fff;--dim:#c8c8c8;
+  margin-top:-8px;
+  box-shadow:inset 0 -1px 0 var(--edge),inset 1px 0 0 var(--edge),inset -1px 0 0 var(--edge),0 4px 12px rgba(0,0,0,.22);
+  font-family:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI","Instrument Sans",system-ui,sans-serif;
+  line-height:20px;
+  --p-on:var(--acc);--p-off:rgba(255,255,255,.2);--ph:3px;--pr:2px;
+  --m-on:var(--acc);--m-off:rgba(255,255,255,.3);--mh:4px;
+  --rg-on:var(--acc);--rg-off:rgba(255,255,255,.2);
+  --eq:var(--acc);
+}
+:root[data-wall=light] .s-flu{
+  --acc:#005fb8;--on-acc:#fff;--edge:rgba(0,0,0,.07);--fill:rgba(0,0,0,.05);--thumb:#fff;
+  background:#f9f9f9;color:#1a1a1a;--dim:#5c5c5c;
+  box-shadow:inset 0 -1px 0 var(--edge),inset 1px 0 0 var(--edge),inset -1px 0 0 var(--edge),0 4px 12px rgba(0,0,0,.12);
+  --p-off:rgba(0,0,0,.18);--m-off:rgba(0,0,0,.25);--rg-off:rgba(0,0,0,.15);
+}
+.s-flu[data-state=repos]{--w:88px;--h:28px}
+.s-flu[data-state=musique]{--w:264px;--h:36px}
+.s-flu[data-state=minuteur]{--w:208px;--h:36px}
+.s-flu[data-state=volume]{--w:288px;--h:44px}
+.s-flu[data-state=notif]{--w:364px;--h:76px}
+.s-flu[data-state=lecteur]{--w:360px;--h:172px}
+
+.s-flu .c-repos{justify-content:center;font-size:12px}
+.s-flu .c-repos .batt{display:none}
+
+.s-flu .c-mus{padding:0 14px 0 6px}
+.s-flu .c-mus .cov{width:24px;height:24px;border-radius:4px}
+
+.s-flu .c-lec{padding:16px}
+.s-flu .c-lec .cov{border-radius:4px}
+.s-flu .c-lec .ttl{font-size:14px}
+.s-flu .c-lec .art,.s-flu .c-lec .prog{font-size:12px;line-height:16px}
+.s-flu .ctl{gap:4px}
+.s-flu .ctl button{width:40px;height:36px;border-radius:4px}
+.s-flu .ctl button:hover{background:var(--fill)}
+.s-flu .ctl .play,.s-flu .ctl .play:hover{background:var(--acc);color:var(--on-acc)}
+.s-flu .ctl .ic,.s-flu .ctl .play .ic{width:16px;height:16px}
+
+.s-flu .c-not{padding:0 16px}
+.s-flu .c-not .app{width:32px;height:32px;border-radius:4px;background:var(--acc);color:var(--on-acc)}
+.s-flu .c-not .app .ic{width:18px;height:18px}
+.s-flu .c-not .msg{font-size:12px;line-height:16px}
+
+.s-flu .c-vol{padding:0 16px}
+.s-flu .c-vol .meter{border-radius:2px}
+.s-flu .c-vol .val{color:inherit}
+.s-flu .c-vol .meter i.on:has(+ i:not(.on)){position:relative}
+.s-flu .c-vol .meter i.on:has(+ i:not(.on))::after{content:"";position:absolute;top:50%;right:-5px;width:10px;height:10px;translate:0 -50%;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--thumb),0 0 0 6px var(--edge)}
+
+.s-flu .c-min{padding:0 14px}

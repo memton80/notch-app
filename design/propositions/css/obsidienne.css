@@ -1,0 +1,35 @@
+/* Obsidienne : un objet noir, pas une fenêtre. Ni bord ni ombre.
+   La seule couleur vient du contenu (pochette, appli). Ressort léger. */
+
+.s-obs{
+  --t:.5s;--ease:cubic-bezier(.32,1.3,.56,1);
+  background:#000;color:#fff;--dim:#9b9b97;
+  font-family:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI","Instrument Sans",system-ui,sans-serif;
+  --p-on:var(--trk);--p-off:#2b2b2b;
+  --m-on:#fff;--m-off:#2b2b2b;--mh:4px;
+  --rg-on:#f5a524;--rg-off:#333;
+  --eq:var(--trk);
+}
+.s-obs[data-state=repos]{--w:112px;--h:30px;--r:15px}
+.s-obs[data-state=musique]{--w:232px;--h:32px;--r:16px}
+.s-obs[data-state=minuteur]{--w:210px;--h:32px;--r:16px}
+.s-obs[data-state=volume]{--w:260px;--h:32px;--r:16px}
+.s-obs[data-state=notif]{--w:356px;--h:68px;--r:34px}
+.s-obs[data-state=lecteur]{--w:368px;--h:176px;--r:40px}
+
+.s-obs .c-repos>*{display:none}
+
+.s-obs .c-mus{justify-content:space-between;padding:0 12px 0 5px}
+.s-obs .c-mus .mus-t{display:none}
+
+.s-obs .c-lec{padding:18px 22px}
+.s-obs .c-lec .ttl{font-size:16px}
+
+.s-obs .c-not{padding:0 22px 0 15px}
+.s-obs .c-not .app{background:#2f6df6;color:#fff;border-radius:11px}
+
+.s-obs .c-vol{padding:0 16px 0 13px}
+.s-obs .c-vol .meter{border-radius:2px;overflow:hidden}
+
+.s-obs .c-min{padding:0 14px 0 8px}
+.s-obs .c-min .tm{color:#f5a524}

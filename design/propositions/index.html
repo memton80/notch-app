@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr" data-wall="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notch : quatre styles</title>
+<meta name="claude:search" content="Quatre propositions de style pour une pastille dynamique en haut de l'écran Windows, dans l'esprit de la Dynamic Island. On choisit un style et une activité (musique, lecteur, notification, volume, minuteur) pour voir la pastille se transformer sur un bureau simulé, puis on compare les planches des quatre styles. Inclut un tableau des signes qui font paraître un design fait par IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Barlow+Semi+Condensed:wght@500;600&amp;family=Barlow:wght@500;600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Sofia+Sans+Condensed:wght@800&amp;display=swap">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/island.css">
+<link rel="stylesheet" href="css/obsidienne.css">
+<link rel="stylesheet" href="css/fluent.css">
+<link rel="stylesheet" href="css/instrument.css">
+<link rel="stylesheet" href="css/aplat.css">
+</head>
+<body>
+
+<header class="band top">
+  <div class="in">
+    <h1>Quatre styles pour ta pastille Windows</h1>
+    <p class="lede">L'équivalent de la Dynamic Island, en haut de l'écran Windows. Choisis un style et une activité pour voir la pastille se transformer&nbsp;; en mode musique, un clic dessus ouvre le lecteur.</p>
+  </div>
+</header>
+
+<section class="band demo" id="demo" aria-label="Aperçu en direct">
+  <div class="in">
+    <div class="stage">
+      <div class="wp"></div>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <span>Documents</span>
+          <span class="win-btns">
+            <span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></span>
+            <span><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1"/></svg></span>
+            <span><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></span>
+          </span>
+        </div>
+        <div class="win-body"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="slot"><div class="isl s-obs" id="live" data-state="musique" title="Clic : ouvrir ou fermer le lecteur"></div></div>
+    </div>
+
+    <div class="ctrls">
+      <div class="grp" role="group" aria-labelledby="g-style">
+        <span class="glbl" id="g-style">Style</span>
+        <div class="seg" id="pick-style">
+          <button type="button" data-v="obs" aria-pressed="true">Obsidienne</button>
+          <button type="button" data-v="flu" aria-pressed="false">Fluent natif</button>
+          <button type="button" data-v="ins" aria-pressed="false">Instrument</button>
+          <button type="button" data-v="apl" aria-pressed="false">Aplat</button>
+        </div>
+      </div>
+      <div class="grp" role="group" aria-labelledby="g-state">
+        <span class="glbl" id="g-state">Activité</span>
+        <div class="seg" id="pick-state">
+          <button type="button" data-v="repos" aria-pressed="false">Repos</button>
+          <button type="button" data-v="musique" aria-pressed="true">Musique</button>
+          <button type="button" data-v="lecteur" aria-pressed="false">Lecteur</button>
+          <button type="button" data-v="notif" aria-pressed="false">Notification</button>
+          <button type="button" data-v="volume" aria-pressed="false">Volume</button>
+          <button type="button" data-v="minuteur" aria-pressed="false">Minuteur</button>
+        </div>
+      </div>
+      <div class="grp" role="group" aria-labelledby="g-wall">
+        <span class="glbl" id="g-wall">Fond d'écran</span>
+        <div class="seg" id="pick-wall">
+          <button type="button" data-v="dark" aria-pressed="true">Sombre</button>
+          <button type="button" data-v="light" aria-pressed="false">Clair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sty" id="obsidienne" aria-labelledby="h-obs">
+  <div class="in">
+    <div class="sty-head">
+      <div class="sty-intro">
+        <h2 id="h-obs">Obsidienne</h2>
+        <p class="tag">Le prolongement de l'écran</p>
+        <p>La pastille est un objet, pas une fenêtre&nbsp;: noir pur, sans bord ni ombre, comme une découpe dans l'écran. La seule couleur vient de ce qui joue, ici la pochette de l'album.</p>
+        <button type="button" class="try" data-style="obs">Voir en direct</button>
+      </div>
+      <dl class="spec">
+        <div><dt>Forme</dt><dd>Pilule complète qui devient un grand rectangle arrondi (40&nbsp;px) une fois ouverte.</dd></div>
+        <div><dt>Couleurs</dt><dd class="sws"><span class="swi"><span class="sw" data-c="000000"></span>#000000</span><span class="swi"><span class="sw" data-c="ffffff"></span>#FFFFFF</span><span class="swi"><span class="sw" data-c="9b9b97"></span>#9B9B97</span><span class="swi"><span class="sw" data-c="f2b134"></span>teinte de la pochette</span></dd></div>
+        <div><dt>Typo</dt><dd><span class="ff-segoe">Segoe UI Variable</span>, la police de Windows&nbsp;11, chiffres à chasse fixe.</dd></div>
+        <div><dt>Mouvement</dt><dd>Ressort avec un léger dépassement, 500&nbsp;ms.</dd></div>
+        <div><dt>Au repos</dt><dd>Une petite pilule vide, ou rien du tout si tu préfères la masquer.</dd></div>
+        <div><dt>Le bon choix si</dt><dd>tu veux l'esprit Apple&nbsp;: discret, et à l'aise sur n'importe quel fond d'écran.</dd></div>
+      </dl>
+    </div>
+    <div class="board" data-style="obs"></div>
+  </div>
+</section>
+
+<section class="band sty" id="fluent" aria-labelledby="h-flu">
+  <div class="in">
+    <div class="sty-head">
+      <div class="sty-intro">
+        <h2 id="h-flu">Fluent natif</h2>
+        <p class="tag">Comme si Windows l'avait livrée</p>
+        <p>Elle pend du bord de l'écran comme un onglet, avec les coins, l'échelle de texte et la couleur d'accentuation de Windows&nbsp;11. Elle suit le thème clair ou sombre du système&nbsp;: change le fond d'écran pour le voir.</p>
+        <button type="button" class="try" data-style="flu">Voir en direct</button>
+      </div>
+      <dl class="spec">
+        <div><dt>Forme</dt><dd>Haut droit collé au bord, coins du bas arrondis à 8&nbsp;px comme les fenêtres.</dd></div>
+        <div><dt>Couleurs</dt><dd class="sws"><span class="swi"><span class="sw" data-c="2c2c2c"></span>#2C2C2C</span><span class="swi"><span class="sw" data-c="f9f9f9"></span>#F9F9F9</span><span class="swi"><span class="sw" data-c="4cc2ff"></span>#4CC2FF</span><span class="swi"><span class="sw" data-c="005fb8"></span>#005FB8</span><span class="swi">les deux bleus suivent l'accent du système</span></dd></div>
+        <div><dt>Typo</dt><dd><span class="ff-segoe">Segoe UI Variable</span> sur l'échelle de Windows&nbsp;: 12, 14 et 20&nbsp;px.</dd></div>
+        <div><dt>Mouvement</dt><dd>Courbe de décélération de Windows, 333&nbsp;ms, sans rebond.</dd></div>
+        <div><dt>Au repos</dt><dd>Un petit onglet avec l'heure.</dd></div>
+        <div><dt>Le bon choix si</dt><dd>tu veux qu'elle ait l'air d'une fonction du système plutôt que d'une appli ajoutée.</dd></div>
+      </dl>
+    </div>
+    <div class="board" data-style="flu"></div>
+  </div>
+</section>
+
+<section class="band sty" id="instrument" aria-labelledby="h-ins">
+  <div class="in">
+    <div class="sty-head">
+      <div class="sty-intro">
+        <h2 id="h-ins">Instrument</h2>
+        <p class="tag">Une façade d'appareil audio</p>
+        <p>Inspirée des tables de mixage et des radios&nbsp;: graphite chaud, chiffres en DIN, vu-mètres en segments et un seul orange pour ce qui est actif.</p>
+        <button type="button" class="try" data-style="ins">Voir en direct</button>
+      </div>
+      <dl class="spec">
+        <div><dt>Forme</dt><dd>Rectangle aux coins de 10&nbsp;px, zones séparées par un filet comme sur un panneau.</dd></div>
+        <div><dt>Couleurs</dt><dd class="sws"><span class="swi"><span class="sw" data-c="1c1b19"></span>#1C1B19</span><span class="swi"><span class="sw" data-c="ecebe6"></span>#ECEBE6</span><span class="swi"><span class="sw" data-c="8f8d86"></span>#8F8D86</span><span class="swi"><span class="sw" data-c="ff5f1f"></span>#FF5F1F</span></dd></div>
+        <div><dt>Typo</dt><dd><span class="ff-din">Bahnschrift</span>, la police DIN fournie avec Windows (Barlow ailleurs).</dd></div>
+        <div><dt>Mouvement</dt><dd>Sec et mécanique, 200&nbsp;ms, aucun rebond&nbsp;; le voyant du minuteur clignote.</dd></div>
+        <div><dt>Au repos</dt><dd>L'heure et la batterie, lisibles d'un coup d'œil.</dd></div>
+        <div><dt>Le bon choix si</dt><dd>tu veux un caractère fort et technique, très lisible.</dd></div>
+      </dl>
+    </div>
+    <div class="board" data-style="ins"></div>
+  </div>
+</section>
+
+<section class="band sty" id="aplat" aria-labelledby="h-apl">
+  <div class="in">
+    <div class="sty-head">
+      <div class="sty-intro">
+        <h2 id="h-apl">Aplat</h2>
+        <p class="tag">Une couleur par activité</p>
+        <p>Chaque activité remplit la pastille d'une couleur franche, sans dégradé&nbsp;: le jaune de la pochette pour la musique, orange pour le minuteur, bleu pour les messages. Le texte est gros et serré, comme sur une affiche.</p>
+        <button type="button" class="try" data-style="apl">Voir en direct</button>
+      </div>
+      <dl class="spec">
+        <div><dt>Forme</dt><dd>Pilule, puis grand rectangle à 32&nbsp;px une fois ouverte.</dd></div>
+        <div><dt>Couleurs</dt><dd class="sws"><span class="swi"><span class="sw" data-c="0b0b0b"></span>#0B0B0B</span><span class="swi"><span class="sw" data-c="f2b134"></span>#F2B134</span><span class="swi"><span class="sw" data-c="ff6a3d"></span>#FF6A3D</span><span class="swi"><span class="sw" data-c="1f4dff"></span>#1F4DFF</span><span class="swi"><span class="sw" data-c="f4f4f1"></span>#F4F4F1</span></dd></div>
+        <div><dt>Typo</dt><dd><span class="ff-archivo">Archivo</span> en graisse 800 et chasse étroite pour les titres.</dd></div>
+        <div><dt>Mouvement</dt><dd>Ressort plus marqué&nbsp;; la couleur change pendant la transformation, 520&nbsp;ms.</dd></div>
+        <div><dt>Au repos</dt><dd>Une pilule noire avec l'heure en gras.</dd></div>
+        <div><dt>Le bon choix si</dt><dd>tu veux reconnaître l'activité à sa couleur, sans lire.</dd></div>
+      </dl>
+    </div>
+    <div class="board" data-style="apl"></div>
+  </div>
+</section>
+
+<section class="band ai" id="ia" aria-labelledby="h-ia">
+  <div class="in">
+    <div class="ai-intro">
+      <h2 id="h-ia">Ce qui fait «&nbsp;fait par IA&nbsp;»</h2>
+      <p>Les outils d'IA ressortent la moyenne de ce qu'ils ont vu. Le violet, par exemple, vient de la couleur de démonstration de Tailwind CSS, recopiée dans des milliers de tutoriels. Un signe seul ne prouve rien&nbsp;: c'est leur accumulation qu'on repère au premier coup d'œil.</p>
+      <ul class="src" aria-label="Sources">
+        <li><a href="https://booplex.com/blog/how-to-tell-if-a-website-is-ai-generated">Booplex</a></li>
+        <li><a href="https://lucadidomenico.studio/en/blog/ai-generated-ui-6-signs-ai-slop">Luca Di Domenico</a></li>
+        <li><a href="https://vibecodekit.dev/ai-slop-design">VibeCodeKit</a></li>
+        <li><a href="https://tenex.studio/blog/ai-slop-ui-8-signes">TeneX Studio</a></li>
+        <li><a href="https://libreneur.com/pourquoi-les-visuels-ia-se-ressemblent-tous">Libreneur</a></li>
+        <li><a href="https://www.agentic-eschool.com/guide/anti-ai-slop">Agentic eSchool</a></li>
+        <li><a href="https://www.stackd.codes/blog/stop-ai-slop-design">StackD</a></li>
+      </ul>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Signe repéré</th><th>Ce que font ces quatre styles</th></tr></thead>
+        <tbody>
+          <tr><td>Dégradé violet ou indigo, souvent sur fond noir</td><td>Aucun dégradé décoratif. La couleur vient du contenu (pochette, appli) ou de l'accent choisi dans Windows.</td></tr>
+          <tr><td>Inter, Roboto ou Poppins partout, dans une seule graisse</td><td>Les polices de Windows (Segoe UI Variable, Bahnschrift) ou une police à caractère (Archivo), avec de vrais écarts de taille et de graisse.</td></tr>
+          <tr><td>Verre dépoli, halo lumineux, grosse ombre douce</td><td>Ni flou ni lueur&nbsp;: noir pur, surface Windows ou couleur pleine.</td></tr>
+          <tr><td>Emoji à la place des icônes</td><td>Icônes au trait dessinées pour la pastille.</td></tr>
+          <tr><td>Le même grand arrondi sur tout</td><td>Un rayon choisi par style&nbsp;: pilule, 8&nbsp;px de Windows, 10&nbsp;px de façade d'appareil.</td></tr>
+          <tr><td>Petits titres en capitales espacées, texte en dégradé, mot coloré dans un titre</td><td>Libellés en casse normale, texte d'une seule couleur.</td></tr>
+          <tr><td>Orbes floues et taches de couleur en fond</td><td>Rien derrière la pastille&nbsp;: le fond, c'est le fond d'écran de l'utilisateur.</td></tr>
+          <tr><td>Fondu vers le haut sur chaque bloc</td><td>Un seul mouvement, la transformation de la pastille, coupé si Windows demande moins d'animations.</td></tr>
+          <tr><td>Fond crème avec grain, titre à empattements et accent rouille (le look IA de 2026)</td><td>Évité aussi, cette page comprise.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <p>Le morceau, le message et le prénom sont des exemples. Segoe UI Variable et Bahnschrift sont fournies avec Windows&nbsp;: sur un autre système, la page les remplace par une police proche.</p>
+</footer>
+
+<script src="js/island.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>
